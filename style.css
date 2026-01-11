@@ -1,0 +1,223 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #6dd5fa, #2980b9);
+    overflow-x: hidden;
+    transition: background 2s ease;
+}
+h1 {
+    text-align: center;
+    color: white;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.weather-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  overflow: hidden;
+}
+.sun {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #FFD93D, #FF9F1C);
+  border-radius: 50%;
+  position: absolute;
+  top: 100%;
+  right: 15%;
+  box-shadow: 0 0 100px rgba(255,200,0,0.8);
+  animation: spin 20s linear infinite;
+}
+.sun.rise { animation: sunRise 2s forwards, spin 20s linear infinite; }
+.sun.set { animation: sunSet 2s forwards, spin 20s linear infinite; }
+@keyframes sunRise { from { top: 100%; } to { top: 10%; } }
+@keyframes sunSet { from { top: 10%; } to { top: 100%; } }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.cloud {
+  position: absolute;
+  width: 240px;
+  height: 70px;
+  background: #fff;
+  border-radius: 50px;
+  top: 20%;
+  left: -260px;
+  animation: cloudMove 45s linear infinite, cloudFloat 6s ease-in-out infinite alternate;
+}
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  top: -45px;
+}
+.cloud::before { left: 20px; }
+.cloud::after { left: 100px; }
+@keyframes cloudMove { to { left: 120%; } }
+@keyframes cloudFloat { 0% { transform: translateY(0); } 50% { transform: translateY(10px); } 100% { transform: translateY(0); } }
+.rain, .snow { position: absolute; inset: 0; }
+.drop {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: rgba(100,160,255,0.7);
+  animation: fall 1s linear infinite;
+}
+.snowflake {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall 4s linear infinite;
+}
+.lightning { position: absolute; inset: 0; animation: flash 6s infinite; }
+.content { position: relative; padding: 20px; }
+form {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px 0;
+}
+input {
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.9);
+  font-size: 15px;
+  color: #004d80;
+  outline: none;
+  transition: 0.3s;
+}
+input:hover,
+input:focus {
+  border-color: #74b9ff;
+  box-shadow: 0 0 15px rgba(116,185,255,0.5);
+}
+button {
+  padding: 12px 22px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #74b9ff, #a29bfe);
+  color: white;
+  font-size: 16px;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.5s;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(116,185,255,0.7);
+  background: linear-gradient(45deg, #a29bfe, #74b9ff);
+}
+select {
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.9);
+  font-size: 15px;
+  color: #004d80;
+  outline: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+select:hover,
+select:focus {
+  border-color: #74b9ff;
+  box-shadow: 0 0 15px rgba(116,185,255,0.5);
+}
+.cards {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.card {
+  background: rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 20px;
+  width: 190px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 60%);
+  transform: rotate(25deg);
+  transition: all 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.7;
+}
+.card:hover::before {
+  top: -20%;
+  left: -20%;
+  transform: rotate(10deg);
+  opacity: 1;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 30%;
+  background: rgba(255,255,255,0.2);
+  filter: blur(10px);
+  transform: scaleY(-1) rotateX(180deg);
+  opacity: 0.4;
+  z-index: 0;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.05) rotateZ(1deg);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+.card > * { position: relative; z-index: 1; }
+.icon { font-size: 42px; margin: 10px 0; }
+@keyframes fall { to { transform: translateY(110vh); } }
+@keyframes flash { 0%,95%,100% { background: transparent; } 96% { background: rgba(255,255,255,0.4); } }
+@media (min-width: 320px) {
+  form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  input, select {
+    width: auto;
+    flex: 1 1 120px;
+  }
+  button {
+    flex: 1 1 100px;
+  }
+}
+@media (min-width: 768px) {
+  input, select {
+    flex: 1 1 180px;
+  }
+  button {
+    flex: 0 0 140px;
+  }
+}
+@media (min-width: 1024px) {
+  form {
+    gap: 15px;
+  }
+  input, select {
+    flex: 1 1 200px;
+  }
+  button {
+    flex: 0 0 160px;
+  }
+}
